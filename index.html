@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дмитрий и Ксения | Свадебное приглашение</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .chakra-ui-light {
+            background-color: #fff;
+            color: #333;
+        }
+        
+        .wrapper {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Общие стили для секций */
+        section {
+            padding: 80px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .sub-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #666;
+            font-weight: 300;
+        }
+        
+        .text {
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .text p {
+            margin-bottom: 20px;
+        }
+        
+        /* Секция Hero */
+        .hero {
+            background: linear-gradient(135deg, #f9f7fe 0%, #e8e4f5 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero__block {
+            margin-bottom: 60px;
+        }
+        
+        .hero__title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .hero__title span {
+            color: #d4af37;
+            margin: 0 10px;
+        }
+        
+        .hero__sub-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #666;
+            font-weight: 300;
+        }
+        
+        .hero__date {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .hero__value {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            font-weight: 300;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            min-width: 120px;
+        }
+        
+        /* Секция About */
+        .about {
+            background-color: #fff;
+        }
+        
+        .about__container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        /* Секция Date */
+        .date {
+            background-color: #f9f7fe;
+        }
+        
+        .date__container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .date__calendar {
+            margin: 40px auto;
+            max-width: 500px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .date__table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .date__table th, .date__table td {
+            padding: 12px;
+            text-align: center;
+            border: none;
+            position: relative;
+        }
+        
+        .date__table th {
+            background-color: transparent;
+            font-weight: 500;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .date__table td {
+            font-size: 1rem;
+            cursor: default;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            transition: all 0.3s;
+        }
+        
+        .date__table td:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .date__target {
+            background-color: #ffd1dc;
+            color: #d44d75;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .date__target::after {
+            content: "❤";
+            position: absolute;
+            top: -8px;
+            right: -5px;
+            font-size: 14px;
+            color: #ff6b9c;
+        }
+        
+        .date__text {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #666;
+            margin-top: 15px;
+        }
+        
+        /* Секция Place */
+        .place {
+            background-color: #fff;
+        }
+        
+        .place__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .place__body {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .place__column {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .place__content {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .place__time {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .place__map {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .place__map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Секция Dress-code */
+        .dress-code {
+            background-color: #f9f7fe;
+        }
+        
+        .dress-code__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .dress-code__body {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dress-code__items {
+            flex: 1;
+            min-width: 300px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .dress-code__item {
+            aspect-ratio: 1;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dress-code__item.color-1 {
+            background-color: #010101;
+        }
+        
+        .dress-code__item.color-2 {
+            background-color: #490909;
+        }
+        
+        .dress-code__item.color-3 {
+            background-color: #a6010b;
+        }
+        
+        .dress-code__item.color-4 {
+            background-color: #be4650;
+        }
+        
+        .dress-code__item.color-5 {
+            background-color: #da93a1;
+        }
+        
+        .dress-code__item.color-6 {
+            background-color: #e6b0c0;
+        }
+        
+        .dress-code__content {
+            flex: 1;
+            min-width: 300px;
+            padding: 0 20px;
+        }
+        
+        .dress-code__caption {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #000; /* Изменено на черный */
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        /* Секция Timer */
+        .timer {
+            background-color: #fff;
+        }
+        
+        .timer__container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .timer__block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+        }
+        
+        .timer__value {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            font-weight: 300;
+            background-color: #f9f7fe;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .timer__points {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            margin: 0 10px;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        
+        /* Секция Questions */
+        .questions {
+            background-color: #f9f7fe;
+        }
+        
+        .questions__container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .questions__row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .questions__content, .questions__column {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .questions__item {
+            margin-bottom: 30px;
+        }
+        
+        .questions__label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .questions__wrap {
+            position: relative;
+        }
+        
+        .questions__input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .questions__required {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #e74c3c;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .options__item {
+            position: relative;
+        }
+        
+        .options__input {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .options__label {
+            display: block;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .options__input:checked + .options__label {
+            background-color: #f0eef9;
+            border-color: #d4af37;
+        }
+        
+        .checkbox {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        
+        .checkbox__input {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .checkbox__label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .checkbox__text {
+            margin-left: 10px;
+        }
+        
+        .checkbox__input:checked + .checkbox__label::before {
+            content: "✓";
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-color: #d4af37;
+            color: white;
+            border-radius: 3px;
+            text-align: center;
+            line-height: 20px;
+        }
+        
+        .checkbox__label::before {
+            content: "";
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        
+        .questions__submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: white; /* Белый фон */
+            color: black; /* Черный текст */
+            border: 1px solid black; /* Черная рамка */
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 30px;
+        }
+        
+        .questions__submit:hover {
+            background-color: #f5f5f5;
+        }
+
+        .questions__submit:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        /* Стили для уведомлений */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        .notification.error {
+            background-color: #f44336;
+        }
+
+        /* Стили для сообщений об ошибках */
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        /* Секция Contacts */
+        .contacts {
+            background-color: #fff;
+        }
+        
+        .contacts__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contacts__body {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .contacts__column {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+        }
+        
+        .contacts__caption {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .contacts__links {
+            margin-bottom: 20px;
+        }
+        
+        .contacts__link {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contacts__link:hover {
+            color: #d4af37;
+        }
+        
+        .contacts__social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .contacts__item {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            transition: all 0.3s;
+        }
+        
+        .contacts__item:hover {
+            background-color: #d4af37;
+            color: white;
+        }
+        
+        .contacts__item svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .contacts__content {
+            flex-basis: 100%;
+            text-align: center;
+            margin-top: 40px;
+            padding: 40px;
+            background-color: #f9f7fe;
+            border-radius: 10px;
+        }
+        
+        .contacts__heading {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .contacts__button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #d4af37;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        
+        .contacts__button:hover {
+            background-color: #c19d27;
+        }
+        
+        /* Секция Footer */
+        .footer {
+            background: linear-gradient(135deg, #f9f7fe 0%, #e8e4f5 100%);
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .footer__container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer__block {
+            margin-bottom: 60px;
+        }
+        
+        .footer__title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .footer__sub-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.8rem;
+            color: #666;
+        }
+        
+        .footer__row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer__value {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            font-weight: 300;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.8rem;
+            }
+            
+            .sub-title {
+                font-size: 1.5rem;
+            }
+            
+            .hero__title {
+                font-size: 3.5rem;
+            }
+            
+            .hero__sub-title {
+                font-size: 1.5rem;
+            }
+            
+            .hero__date {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero__value {
+                font-size: 2.5rem;
+                min-width: 80px;
+            }
+            
+            .timer__block {
+                flex-wrap: wrap;
+            }
+            
+            .timer__value {
+                font-size: 2.5rem;
+                min-width: 90px;
+            }
+            
+            .timer__points {
+                font-size: 2rem;
+            }
+            
+            .footer__title {
+                font-size: 3.5rem;
+            }
+            
+            .footer__sub-title {
+                font-size: 1.5rem;
+            }
+            
+            .footer__row {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .footer__value {
+                font-size: 1.5rem;
+            }
+            
+            .dress-code__items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .questions__row {
+                flex-direction: column;
+            }
+            
+            .questions__submit {
+                margin-top: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .sub-title {
+                font-size: 1.3rem;
+            }
+            
+            .hero__title {
+                font-size: 2.8rem;
+            }
+            
+            .hero__sub-title {
+                font-size: 1.3rem;
+            }
+            
+            .hero__value {
+                font-size: 2rem;
+            }
+            
+            .timer__value {
+                font-size: 2rem;
+                min-width: 70px;
+                padding: 15px;
+            }
+            
+            .timer__points {
+                font-size: 1.5rem;
+            }
+            
+            .footer__title {
+                font-size: 3rem;
+            }
+            
+            .footer__sub-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body class="chakra-ui-light">
+    <div class="wrapper">
+        <main>
+            <!-- Секция Hero -->
+            <section class="hero">
+                <div class="hero__container">
+                    <div class="hero__block">
+                        <h1 class="hero__title">Дмитрий<span>&amp;</span>Ксения<div>Свадебное приглашение</div></h1>
+                        
+                    </div>
+                    <div class="hero__date">
+                        <div class="hero__value">26</div>
+                        <div class="hero__value">06</div>
+                        <div class="hero__value">2026</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция About -->
+            <section class="about">
+                <div class="about__container">
+                    <h2 class="about__title title">Дорогие гости, мы приглашаем вас<div>на свадьбу</div></h2>
+                    
+                    <div class="about__text text">
+                        <p>Вы получили это сообщение, а значит, мы спешим поделиться с вами радостной новостью – у нас скоро свадьба!</p>
+                        <p>Мы приглашаем вас разделить с нами радость этого особенного события и стать частью нашей семейной истории. Ваше присутствие сделает наш день еще более значимым и незабываемым.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция Date -->
+            <section class="date">
+                <div class="date__container">
+                    <h2 class="date__title title">Дата проведения<div>свадьбы</div></h2>
+                    
+                    <div class="date__calendar">
+                        <table class="date__table">
+                            <thead>
+                                <tr>
+                                    <th>Пн</th>
+                                    <th>Вт</th>
+                                    <th>Ср</th>
+                                    <th>Чт</th>
+                                    <th>Пт</th>
+                                    <th>Сб</th>
+                                    <th>Вс</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="">1</td>
+                                    <td class="">2</td>
+                                    <td class="">3</td>
+                                    <td class="">4</td>
+                                    <td class="">5</td>
+                                    <td class="">6</td>
+                                    <td class="">7</td>
+                                </tr>
+                                <tr>
+                                    <td class="">8</td>
+                                    <td class="">9</td>
+                                    <td class="">10</td>
+                                    <td class="">11</td>
+                                    <td class="">12</td>
+                                    <td class="">13</td>
+                                    <td class="">14</td>
+                                </tr>
+                                <tr>
+                                    <td class="">15</td>
+                                    <td class="">16</td>
+                                    <td class="">17</td>
+                                    <td class="">18</td>
+                                    <td class="">19</td>
+                                    <td class="">20</td>
+                                    <td class="">21</td>
+                                </tr>
+                                <tr>
+                                    <td class="">22</td>
+                                    <td class="">23</td>
+                                    <td class="">24</td>
+                                    <td class="">25</td>
+                                    <td class="date__target">26</td>
+                                    <td class="">27</td>
+                                    <td class="">28</td>
+                                </tr>
+                                <tr>
+                                    <td class="">29</td>
+                                    <td class="">30</td>
+                                    <td class=""></td>
+                                    <td class=""></td>
+                                    <td class=""></td>
+                                    <td class=""></td>
+                                    <td class=""></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="date__text">Июнь</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция Place -->
+            <section class="place">
+                <div class="place__container">
+                    <div class="place__body">
+                        <div class="place__column">
+                            <h2 class="place__title title">Место<div>проведения</div></h2>
+                            
+                        </div>
+                        <div class="place__content">
+                            <div class="place__time">17:00</div>
+                            <div class="place__text text">
+                                <p>Московский проспект, дом 212</p>
+                                <p>"Авантаж"</p>
+                            </div>
+                        </div>
+                        <div class="place__text text">
+                            <p>Для вашего удобства мы подготовили карту. Надеемся, что вы легко найдете место проведения свадьбы и порадуете нас своим присутствием!</p>
+                        </div>
+                    </div>
+                    <div class="place__map">
+                        <iframe src="https://yandex.ru/map-widget/v1/?z=16&ol=geo&ouri=ymapsbm1://geo?data=IOa4g0L7RgdGC0L7Rh9C90LDRjyDQv9GA0L7RgdC_0LXQutGCLCDQvNC-0YHQutC-0LLRgdC60LDRjyDQv9GA0L7Qs9GA0LDQvNC80L7RgNC-0LLQsCwg0JzQvtGB0LrQvtCy0YHQutCw0Y8g0L_RgNC-0YHQv9C10LrRgiwgMjEy&ll=30.3272046,59.852223"></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция Dress-code -->
+            <section class="dress-code">
+                <div class="dress-code__container">
+                    <h2 class="dress-code__title title">Поддержите наш<div>дресс-код</div></h2>
+                    
+                    <div class="dress-code__body">
+                        <div class="dress-code__items">
+                            <div class="dress-code__item color-1"></div>
+                            <div class="dress-code__item color-2"></div>
+                            <div class="dress-code__item color-3"></div>
+                            <div class="dress-code__item color-4"></div>
+                            <div class="dress-code__item color-5"></div>
+                            <div class="dress-code__item color-6"></div>
+                        </div>
+                        <div class="dress-code__content">
+                            <div class="dress-code__text text">
+                                <p>Нам будет очень приятно, если вы поддержите цветовую гамму торжества и выберете наряды в соответствии с цветовой палитрой нашей свадьбы. Огромная просьба не одеваться полностью в черный.</p>
+                            </div>
+                            <div class="dress-code__caption">красные оттенки</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция Timer -->
+            <section class="timer">
+                <div class="timer__container">
+                    <h2 class="timer__title title">До свадьбы<div>осталось</div></h2>
+                    
+                    <div class="timer__block">
+                        <div class="timer__value timer__value_1">241</div>
+                        <div class="timer__points">:</div>
+                        <div class="timer__value timer__value_2">19</div>
+                        <div class="timer__points">:</div>
+                        <div class="timer__value timer__value_3">07</div>
+                        <div class="timer__points">:</div>
+                        <div class="timer__value timer__value_4">10</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция Questions -->
+            <section class="questions">
+                <!-- ЗАМЕНИТЕ action НА ВАШ FORMSPREE URL -->
+                <form id="wedding-form" action="https://formspree.io/f/mvgveoeq" method="POST" class="questions__container">
+                    <h2 class="questions__title title">Вопросы<div>для гостей</div></h2>
+                    
+                    <div class="questions__row">
+                        <div class="questions__content">
+                            <div class="questions__body">
+                                <div class="questions__item">
+                                    <label for="input_0" class="questions__label">Введите Ваше имя и фамилию</label>
+                                    <div class="questions__wrap">
+                                        <input id="input_0" name="Имя и фамилия" placeholder="Введите Ваше имя и фамилию" class="questions__input" type="text" value="" required>
+                                        <div class="questions__required">*</div>
+                                    </div>
+                                    <span id="name-error" class="error-message" style="display: none;">Пожалуйста, введите ваше имя и фамилию</span>
+                                </div>
+                                <div class="questions__item">
+                                    <div class="questions__label">Присутствие *</div>
+                                    <div class="options">
+                                        <div class="options__item">
+                                            <input hidden id="radio_1_0" class="options__input" type="radio" name="Присутствие" value="Я с удовольствием приду" required>
+                                            <label for="radio_1_0" class="options__label">
+                                                <span class="options__text">Я с удовольствием приду</span>
+                                            </label>
+                                        </div>
+                                        <div class="options__item">
+                                            <input hidden id="radio_1_1" class="options__input" type="radio" name="Присутствие" value="К сожалению, не смогу присутствовать">
+                                            <label for="radio_1_1" class="options__label">
+                                                <span class="options__text">К сожалению, не смогу присутствовать</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <span id="attendance-error" class="error-message" style="display: none;">Пожалуйста, выберите, придете ли вы</span>
+                                </div>
+                                <div class="questions__item">
+                                    <div class="questions__label">Какое блюдо Вы будете из горячего? *</div>
+                                    <div class="options">
+                                        <div class="options__item">
+                                            <input hidden id="radio_5_0" class="options__input" type="radio" name="Горячее блюдо" value="Куриносырный рулет с отварным картофелем (филе куриной грудки, сыр, сливочный соус, отварной картофель) 150/50/100 гр" required>
+                                            <label for="radio_5_0" class="options__label">
+                                                <span class="options__text">Куриносырный рулет с отварным картофелем (филе куриной грудки, сыр, сливочный соус, отварной картофель) 150/50/100 гр</span>
+                                            </label>
+                                        </div>
+                                        <div class="options__item">
+                                            <input hidden id="radio_5_1" class="options__input" type="radio" name="Горячее блюдо" value="Медальоны из свиной вырезки с брусничным соусом и картофелем Айдахо 160/100/50/30 гр">
+                                            <label for="radio_5_1" class="options__label">
+                                                <span class="options__text">Медальоны из свиной вырезки с брусничным соусом и картофелем Айдахо 160/100/50/30 гр</span>
+                                            </label>
+                                        </div>
+                                        <div class="options__item">
+                                            <input hidden id="radio_5_2" class="options__input" type="radio" name="Горячее блюдо" value="Нежный цыпленок под сырной шубкой с отварным картофелем ( куриное филе, помидоры, сыр) 150/100/30 гр">
+                                            <label for="radio_5_2" class="options__label">
+                                                <span class="options__text">Нежный цыпленок под сырной шубкой с отварным картофелем ( куриное филе, помидоры, сыр) 150/100/30 гр</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <span id="hot-error" class="error-message" style="display: none;">Пожалуйста, выберите горячее блюдо</span>
+                                </div>
+                                <div class="questions__item">
+                                    <div class="questions__label">Какой Вы предпочитаете салат? *</div>
+                                    <div class="options">
+                                        <div class="options__item">
+                                            <input hidden id="radio_4_0" class="options__input" type="radio" name="Салат" value="Салат &quot;Карельский гурман&quot; (карт.отварной, форель с/с, лук репчатый, лук зеленый, майонез, яйцо отв., лимон, маслины, зелень.) - 70гр." required>
+                                            <label for="radio_4_0" class="options__label">
+                                                <span class="options__text">Салат "Карельский гурман" (карт.отварной, форель с/с, лук репчатый, лук зеленый, майонез, яйцо отв., лимон, маслины, зелень.) - 70гр.</span>
+                                            </label>
+                                        </div>
+                                        <div class="options__item">
+                                            <input hidden id="radio_4_1" class="options__input" type="radio" name="Салат" value="Салат &quot;Пикантный&quot; (Язык, ветчина, св.огурец, яйцо отв., сыр, майонез, зелень)-70гр.">
+                                            <label for="radio_4_1" class="options__label">
+                                                <span class="options__text">Салат "Пикантный" (Язык, ветчина, св.огурец, яйцо отв., сыр, майонез, зелень)-70гр.</span>
+                                            </label>
+                                        </div>
+                                        <div class="options__item">
+                                            <input hidden id="radio_4_2" class="options__input" type="radio" name="Салат" value="Салат &quot;Греческий&quot; (пекинская капуста, болгарский перец, огурец свежий, помидор свежий, маслины, красный лук, сыр фета, масло оливковое) - 70 гр.">
+                                            <label for="radio_4_2" class="options__label">
+                                                <span class="options__text">Салат "Греческий" (пекинская капуста, болгарский перец, огурец свежий, помидор свежий, маслины, красный лук, сыр фета, масло оливковое) - 70 гр.</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <span id="salad-error" class="error-message" style="display: none;">Пожалуйста, выберите салат</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="questions__body questions__column">
+                            <div class="questions__item">
+                                <div class="questions__label">Так же уточните Ваши предпочтения в холодных закусках: *</div>
+                                <div class="options">
+                                    <div class="options__item">
+                                        <input hidden id="radio_3_0" class="options__input" type="radio" name="Холодные закуски" value="Ассорти «Рыбное» (форель с/с, масляная рыба)-70гр." required>
+                                        <label for="radio_3_0" class="options__label">
+                                            <span class="options__text">Ассорти «Рыбное» (форель с/с, масляная рыба)-70гр.</span>
+                                        </label>
+                                    </div>
+                                    <div class="options__item">
+                                        <input hidden id="radio_3_1" class="options__input" type="radio" name="Холодные закуски" value="Рулетик &quot;Сырный&quot; (сыр фета, зелень, чеснок, майонез) - 70 гр">
+                                        <label for="radio_3_1" class="options__label">
+                                            <span class="options__text">Рулетик "Сырный" (сыр фета, зелень, чеснок, майонез) - 70 гр</span>
+                                        </label>
+                                    </div>
+                                    <div class="options__item">
+                                        <input hidden id="radio_3_2" class="options__input" type="radio" name="Холодные закуски" value="Овощная корзина (помидоры, огурцы, болгарский перец, редис, зелень, лук порей)-80гр.">
+                                        <label for="radio_3_2" class="options__label">
+                                            <span class="options__text">Овощная корзина (помидоры, огурцы, болгарский перец, редис, зелень, лук порей)-80гр.</span>
+                                        </label>
+                                    </div>
+                                    <div class="options__item">
+                                        <input hidden id="radio_3_3" class="options__input" type="radio" name="Холодные закуски" value="Рулетик &quot;Ленинградский&quot;-(ветчина, сыр, чеснок, майонез, зелень)-60гр./2 шт.">
+                                        <label for="radio_3_3" class="options__label">
+                                            <span class="options__text">Рулетик "Ленинградский"-(ветчина, сыр, чеснок, майонез, зелень)-60гр./2 шт.</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <span id="snack-error" class="error-message" style="display: none;">Пожалуйста, выберите закуску</span>
+                            </div>
+                            <div class="questions__item">
+                                <div class="questions__label">Мы хотим, чтобы свадьба прошла весело, поэтому просим Вас выбрать алкоголь, который Вы предпочитаете:*</div>
+                                <div class="questions__box">
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_0" name="Алкоголь" class="checkbox__input" type="checkbox" value="Шампанское">
+                                        <label for="checkbox_v6_2_0" class="checkbox__label">
+                                            <span class="checkbox__text">Шампанское</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_1" name="Алкоголь" class="checkbox__input" type="checkbox" value="Красное сухое вино">
+                                        <label for="checkbox_v6_2_1" class="checkbox__label">
+                                            <span class="checkbox__text">Красное сухое вино</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_2" name="Алкоголь" class="checkbox__input" type="checkbox" value="Красное полусухое вино">
+                                        <label for="checkbox_v6_2_2" class="checkbox__label">
+                                            <span class="checkbox__text">Красное полусухое вино</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_3" name="Алкоголь" class="checkbox__input" type="checkbox" value="Красное полусладкое вино">
+                                        <label for="checkbox_v6_2_3" class="checkbox__label">
+                                            <span class="checkbox__text">Красное полусладкое вино</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_4" name="Алкоголь" class="checkbox__input" type="checkbox" value="Розовое полусухое вино">
+                                        <label for="checkbox_v6_2_4" class="checkbox__label">
+                                            <span class="checkbox__text">Розовое полусухое вино</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_5" name="Алкоголь" class="checkbox__input" type="checkbox" value="Розовое сухое вино">
+                                        <label for="checkbox_v6_2_5" class="checkbox__label">
+                                            <span class="checkbox__text">Розовое сухое вино</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_6" name="Алкоголь" class="checkbox__input" type="checkbox" value="Белое сухое вино">
+                                        <label for="checkbox_v6_2_6" class="checkbox__label">
+                                            <span class="checkbox__text">Белое сухое вино</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_7" name="Алкоголь" class="checkbox__input" type="checkbox" value="Белое полусухое вино">
+                                        <label for="checkbox_v6_2_7" class="checkbox__label">
+                                            <span class="checkbox__text">Белое полусухое вино</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_8" name="Алкоголь" class="checkbox__input" type="checkbox" value="Белое полусладкое вино">
+                                        <label for="checkbox_v6_2_8" class="checkbox__label">
+                                            <span class="checkbox__text">Белое полусладкое вино</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_9" name="Алкоголь" class="checkbox__input" type="checkbox" value="Виски">
+                                        <label for="checkbox_v6_2_9" class="checkbox__label">
+                                            <span class="checkbox__text">Виски</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_10" name="Алкоголь" class="checkbox__input" type="checkbox" value="Коньяк">
+                                        <label for="checkbox_v6_2_10" class="checkbox__label">
+                                            <span class="checkbox__text">Коньяк</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_11" name="Алкоголь" class="checkbox__input" type="checkbox" value="Водка">
+                                        <label for="checkbox_v6_2_11" class="checkbox__label">
+                                            <span class="checkbox__text">Водка</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_12" name="Алкоголь" class="checkbox__input" type="checkbox" value="Ром">
+                                        <label for="checkbox_v6_2_12" class="checkbox__label">
+                                            <span class="checkbox__text">Ром</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_13" name="Алкоголь" class="checkbox__input" type="checkbox" value="Джин">
+                                        <label for="checkbox_v6_2_13" class="checkbox__label">
+                                            <span class="checkbox__text">Джин</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_14" name="Алкоголь" class="checkbox__input" type="checkbox" value="Текила">
+                                        <label for="checkbox_v6_2_14" class="checkbox__label">
+                                            <span class="checkbox__text">Текила</span>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox">
+                                        <input id="checkbox_v6_2_15" name="Алкоголь" class="checkbox__input" type="checkbox" value="Безалкогольные напитки">
+                                        <label for="checkbox_v6_2_15" class="checkbox__label">
+                                            <span class="checkbox__text">Безалкогольные напитки</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <span id="drinks-error" class="error-message" style="display: none;">Вы можете выбрать не более 14 напитков</span>
+                            </div>
+                            <div class="questions__item">
+                                <label for="input_6" class="questions__label">Музыкальные композиции, которые хотели бы услышать на празднике</label>
+                                <div class="questions__wrap">
+                                    <input id="input_6" name="Музыкальные предпочтения" placeholder="Музыкальные композиции, которые хотели бы услышать на празднике" class="questions__input" type="text" value="">
+                                </div>
+                            </div>
+                            <button type="submit" class="questions__submit"><span>Отправить</span></button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Секция Contacts -->
+            <section class="contacts">
+                <div class="contacts__container">
+                    <h2 class="contacts__title title">Контакты</h2>
+                    <div class="contacts__sub-title sub-title">для связи</div>
+                    <div class="contacts__body">
+                        <div class="contacts__column">
+                            <div class="contacts__caption">Жених</div>
+                            <div class="contacts__links">
+                                <a href="tel:+79313773816" class="contacts__link">+7 (931) 377-38-16</a>
+                                <a href="mailto:Lococ_4@mail.ru" class="contacts__link">Lococ_4@mail.ru</a>
+                            </div>
+                            <div class="contacts__social">
+                                <a href="https://t.me/@hr_241" target="_blank" class="contacts__item">
+                                    <svg viewBox="0 0 50 50" focusable="false">
+                                        <defs>
+                                            <linearGradient id="Telegram_b" x1="37.35" y1="51.12" x2="20.62" y2="12.05" gradientTransform="translate(0 50) scale(1 -1)" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0" stop-color="#37aee2"></stop>
+                                                <stop offset="1" stop-color="#1e96c8"></stop>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M3.08,22.24s22.11-9.4,29.79-12.71c2.94-1.33,12.9-5.58,12.9-5.58,0,0,4.6-1.84,4.21,2.66-.13,1.84-1.17,8.37-2.17,15.37-1.52,9.96-3.21,20.81-3.21,20.81,0,0-.26,3.04-2.43,3.57s-5.73-1.84-6.39-2.4c-.52-.39-9.6-6.36-12.9-9.27-.91-.81-1.91-2.4,.13-4.24,4.6-4.38,10.11-9.82,13.42-13.26,1.52-1.59,3.08-5.31-3.34-.81-9.08,6.49-18.02,12.58-18.02,12.58,0,0-2.04,1.33-5.87,.13-3.82-1.2-8.3-2.79-8.3-2.79,0,0-3.08-1.94,2.17-4.06h.01Z" style="fill: currentcolor;"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://wa.me/+79811842192" target="_blank" class="contacts__item">
+                                    <svg viewBox="0 0 50 50" focusable="false">
+                                        <path d="M.02,50l3.59-13.33C.71,31.47-.2,25.42,1.03,19.61c1.23-5.81,4.5-10.99,9.24-14.58C15.02,1.44,20.91-.33,26.84,.05c5.95,.38,11.55,2.9,15.79,7.06,4.25,4.17,6.82,9.74,7.28,15.65,.46,5.93-1.23,11.8-4.78,16.58s-8.69,8.11-14.5,9.42c-5.81,1.29-11.9,.46-17.14-2.36L.02,50Zm14.12-8.59l.83,.5c3.79,2.24,8.23,3.17,12.62,2.64s8.47-2.5,11.6-5.57c3.15-3.09,5.18-7.12,5.79-11.49,.61-4.36-.26-8.81-2.44-12.62-2.18-3.83-5.57-6.82-9.66-8.51-4.07-1.71-8.59-2-12.85-.87-4.26,1.13-8.03,3.63-10.73,7.14-2.68,3.49-4.15,7.78-4.13,12.18,0,3.65,1.01,7.22,2.92,10.34l.52,.85-2,7.44,7.54-2.02Z" style="fill: currentcolor;"></path>
+                                        <path d="M34.36,28.2c-.5-.4-1.05-.67-1.67-.81-.61-.14-1.25-.14-1.86,0-.91,.38-1.51,1.83-2.1,2.54-.12,.18-.32,.3-.52,.34s-.42,.02-.61-.08c-3.35-1.31-6.17-3.73-7.99-6.82-.16-.2-.24-.44-.2-.69,.02-.24,.14-.48,.34-.63,.65-.65,1.15-1.47,1.41-2.36,.06-.99-.16-1.96-.65-2.82-.38-1.21-1.09-2.28-2.04-3.09-.5-.22-1.05-.3-1.59-.22s-1.05,.32-1.45,.67c-.71,.61-1.27,1.37-1.65,2.22-.38,.85-.56,1.79-.52,2.72,0,.52,.06,1.05,.2,1.55,.34,1.21,.83,2.38,1.49,3.45,.48,.81,1.01,1.61,1.57,2.38,1.84,2.52,4.15,4.64,6.78,6.29,1.33,.83,2.76,1.51,4.25,2.02,1.55,.69,3.25,.97,4.94,.77,.95-.14,1.86-.52,2.64-1.09s1.41-1.33,1.83-2.2c.24-.54,.32-1.11,.22-1.69-.26-1.19-1.83-1.88-2.8-2.44Z" style="fill: currentcolor; fill-rule: evenodd;"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://vk.com/i54378290" target="_blank" class="contacts__item">
+                                    <svg viewBox="0 0 50 50" focusable="false">
+                                        <path d="M48.83,12.92c.34-1.1,0-1.9-1.66-1.9h-5.47c-1.39,0-2.03,.69-2.38,1.46,0,0-2.79,6.38-6.72,10.54-1.28,1.2-1.85,1.59-2.56,1.59-.34,0-.85-.38-.85-1.48V12.92c0-1.31-.41-1.9-1.56-1.9h-8.59c-.87,0-1.39,.61-1.39,1.18,0,1.25,1.97,1.52,2.18,5.02v7.59c0,1.66-.31,1.97-1.02,1.97-1.85,0-6.36-6.41-9.03-13.75-.52-1.43-1.05-2-2.44-2H1.87c-1.56,0-1.87,.69-1.87,1.46,0,1.36,1.85,8.13,8.64,17.08,4.52,6.11,10.88,9.42,16.69,9.42,3.47,0,3.9-.74,3.9-2v-4.62c0-1.48,.33-1.77,1.43-1.77,.8,0,2.2,.38,5.44,3.33,3.7,3.49,4.33,5.06,6.41,5.06h5.47c1.56,0,2.34-.74,1.9-2.2-.49-1.44-2.26-3.54-4.61-6.03-1.28-1.43-3.18-2.95-3.77-3.7-.82-.98-.57-1.43,0-2.29-.03,0,6.62-8.83,7.33-11.83Z" style="fill: currentcolor; fill-rule: evenodd;"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="contacts__column">
+                            <div class="contacts__caption">Невеста</div>
+                            <div class="contacts__links">
+                                <a href="tel:+79650031695" class="contacts__link">+7 (965) 003-16-95</a>
+                                <a href="mailto:kseniabts06@mail.ru" class="contacts__link">kseniabts06@mail.ru</a>
+                            </div>
+                            <div class="contacts__social">
+                                <a href="https://t.me/@hjajajyajajai" target="_blank" class="contacts__item">
+                                    <svg viewBox="0 0 50 50" focusable="false">
+                                        <defs>
+                                            <linearGradient id="Telegram_b" x1="37.35" y1="51.12" x2="20.62" y2="12.05" gradientTransform="translate(0 50) scale(1 -1)" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0" stop-color="#37aee2"></stop>
+                                                <stop offset="1" stop-color="#1e96c8"></stop>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M3.08,22.24s22.11-9.4,29.79-12.71c2.94-1.33,12.9-5.58,12.9-5.58,0,0,4.6-1.84,4.21,2.66-.13,1.84-1.17,8.37-2.17,15.37-1.52,9.96-3.21,20.81-3.21,20.81,0,0-.26,3.04-2.43,3.57s-5.73-1.84-6.39-2.4c-.52-.39-9.6-6.36-12.9-9.27-.91-.81-1.91-2.4,.13-4.24,4.6-4.38,10.11-9.82,13.42-13.26,1.52-1.59,3.08-5.31-3.34-.81-9.08,6.49-18.02,12.58-18.02,12.58,0,0-2.04,1.33-5.87,.13-3.82-1.2-8.3-2.79-8.3-2.79,0,0-3.08-1.94,2.17-4.06h.01Z" style="fill: currentcolor;"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://wa.me/+79650031695" target="_blank" class="contacts__item">
+                                    <svg viewBox="0 0 50 50" focusable="false">
+                                        <path d="M.02,50l3.59-13.33C.71,31.47-.2,25.42,1.03,19.61c1.23-5.81,4.5-10.99,9.24-14.58C15.02,1.44,20.91-.33,26.84,.05c5.95,.38,11.55,2.9,15.79,7.06,4.25,4.17,6.82,9.74,7.28,15.65,.46,5.93-1.23,11.8-4.78,16.58s-8.69,8.11-14.5,9.42c-5.81,1.29-11.9,.46-17.14-2.36L.02,50Zm14.12-8.59l.83,.5c3.79,2.24,8.23,3.17,12.62,2.64s8.47-2.5,11.6-5.57c3.15-3.09,5.18-7.12,5.79-11.49,.61-4.36-.26-8.81-2.44-12.62-2.18-3.83-5.57-6.82-9.66-8.51-4.07-1.71-8.59-2-12.85-.87-4.26,1.13-8.03,3.63-10.73,7.14-2.68,3.49-4.15,7.78-4.13,12.18,0,3.65,1.01,7.22,2.92,10.34l.52,.85-2,7.44,7.54-2.02Z" style="fill: currentcolor;"></path>
+                                        <path d="M34.36,28.2c-.5-.4-1.05-.67-1.67-.81-.61-.14-1.25-.14-1.86,0-.91,.38-1.51,1.83-2.1,2.54-.12,.18-.32,.3-.52,.34s-.42,.02-.61-.08c-3.35-1.31-6.17-3.73-7.99-6.82-.16-.2-.24-.44-.2-.69,.02-.24,.14-.48,.34-.63,.65-.65,1.15-1.47,1.41-2.36,.06-.99-.16-1.96-.65-2.82-.38-1.21-1.09-2.28-2.04-3.09-.5-.22-1.05-.3-1.59-.22s-1.05,.32-1.45,.67c-.71,.61-1.27,1.37-1.65,2.22-.38,.85-.56,1.79-.52,2.72,0,.52,.06,1.05,.2,1.55,.34,1.21,.83,2.38,1.49,3.45,.48,.81,1.01,1.61,1.57,2.38,1.84,2.52,4.15,4.64,6.78,6.29,1.33,.83,2.76,1.51,4.25,2.02,1.55,.69,3.25,.97,4.94,.77,.95-.14,1.86-.52,2.64-1.09s1.41-1.33,1.83-2.2c.24-.54,.32-1.11,.22-1.69-.26-1.19-1.83-1.88-2.8-2.44Z" style="fill: currentcolor; fill-rule: evenodd;"></path>
+                                    </svg>
+                                </a>
+                                <a href="https://vk.com/hjajajyajajaii" target="_blank" class="contacts__item">
+                                    <svg viewBox="0 0 50 50" focusable="false">
+                                        <path d="M48.83,12.92c.34-1.1,0-1.9-1.66-1.9h-5.47c-1.39,0-2.03,.69-2.38,1.46,0,0-2.79,6.38-6.72,10.54-1.28,1.2-1.85,1.59-2.56,1.59-.34,0-.85-.38-.85-1.48V12.92c0-1.31-.41-1.9-1.56-1.9h-8.59c-.87,0-1.39,.61-1.39,1.18,0,1.25,1.97,1.52,2.18,5.02v7.59c0,1.66-.31,1.97-1.02,1.97-1.85,0-6.36-6.41-9.03-13.75-.52-1.43-1.05-2-2.44-2H1.87c-1.56,0-1.87,.69-1.87,1.46,0,1.36,1.85,8.13,8.64,17.08,4.52,6.11,10.88,9.42,16.69,9.42,3.47,0,3.9-.74,3.9-2v-4.62c0-1.48,.33-1.77,1.43-1.77,.8,0,2.2,.38,5.44,3.33,3.7,3.49,4.33,5.06,6.41,5.06h5.47c1.56,0,2.34-.74,1.9-2.2-.49-1.44-2.26-3.54-4.61-6.03-1.28-1.43-3.18-2.95-3.77-3.7-.82-.98-.57-1.43,0-2.29-.03,0,6.62-8.83,7.33-11.83Z" style="fill: currentcolor; fill-rule: evenodd;"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="contacts__content">
+                            <div class="contacts__heading">Общая группа</div>
+                            <div class="contacts__text text">
+                                <p>Дорогие друзья! Мы создали специальную группу, где можно узнать все важные детали праздника, поделиться фотографиями и видео, а также просто пообщаться. Давайте вместе сохраним теплые воспоминания об этом чудесном дне!</p>
+                            </div>
+                            <a href="https://t.me/+EfAHqr5ROAJhZDMy" target="_blank" class="questions__submit">Вступить в группу</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Секция Footer -->
+        <section class="footer">
+            <div class="footer__container">
+                <div class="footer__block">
+                    <div class="footer__title">See<br>you<br>soon</div>
+                    <div class="footer__sub-title">Будем рады видеть вас на нашем празднике</div>
+                </div>
+                <div class="footer__row">
+                    <div class="footer__value">ДМИТРИЙ</div>
+                    <div class="footer__value" style="white-space: nowrap;">26.06.2026</div>
+                    <div class="footer__value">КСЕНИЯ</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Уведомление -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Таймер обратного отсчета
+        function updateTimer() {
+            const weddingDate = new Date('2026-06-26T17:00:00');
+            const now = new Date();
+            const diff = weddingDate - now;
+            
+            if (diff <= 0) {
+                document.querySelector('.timer__value_1').textContent = '0';
+                document.querySelector('.timer__value_2').textContent = '0';
+                document.querySelector('.timer__value_3').textContent = '0';
+                document.querySelector('.timer__value_4').textContent = '0';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.querySelector('.timer__value_1').textContent = days;
+            document.querySelector('.timer__value_2').textContent = hours.toString().padStart(2, '0');
+            document.querySelector('.timer__value_3').textContent = minutes.toString().padStart(2, '0');
+            document.querySelector('.timer__value_4').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Обновляем таймер каждую секунду
+        setInterval(updateTimer, 1000);
+        updateTimer(); // Инициализация
+        
+        // Функция для показа уведомлений
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification' + (isError ? ' error' : '');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Обработка формы для Formspree
+        document.getElementById('wedding-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Проверка обязательных полей
+            const name = document.getElementById('input_0').value;
+            const attendance = document.querySelector('input[name="Присутствие"]:checked');
+            const snack = document.querySelector('input[name="Холодные закуски"]:checked');
+            const salad = document.querySelector('input[name="Салат"]:checked');
+            const hot = document.querySelector('input[name="Горячее блюдо"]:checked');
+            const drinks = document.querySelectorAll('input[name="Алкоголь"]:checked');
+            
+            let isValid = true;
+            
+            // Проверка имени
+            if (!name.trim()) {
+                document.getElementById('name-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('name-error').style.display = 'none';
+            }
+            
+            // Проверка присутствия
+            if (!attendance) {
+                document.getElementById('attendance-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('attendance-error').style.display = 'none';
+            }
+            
+            // Проверка закусок
+            if (!snack) {
+                document.getElementById('snack-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('snack-error').style.display = 'none';
+            }
+            
+            // Проверка салата
+            if (!salad) {
+                document.getElementById('salad-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('salad-error').style.display = 'none';
+            }
+            
+            // Проверка горячего блюда
+            if (!hot) {
+                document.getElementById('hot-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('hot-error').style.display = 'none';
+            }
+            
+            // Проверка напитков (от 1 до 14)
+            if (drinks.length > 14) {
+                document.getElementById('drinks-error').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('drinks-error').style.display = 'none';
+            }
+            
+            // Если форма валидна, отправляем данные
+            if (isValid) {
+                const submitButton = this.querySelector('button[type="submit"]');
+                const originalText = submitButton.innerHTML;
+                
+                // Показываем загрузку
+                submitButton.innerHTML = 'Отправка...';
+                submitButton.disabled = true;
+                
+                try {
+                    // Отправляем форму через Formspree
+                    const formData = new FormData(this);
+                    
+                    const response = await fetch(this.action, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        showNotification('Спасибо за ваш ответ! Мы получили ваши предпочтения.');
+                        this.reset();
+                    } else {
+                        throw new Error('Ошибка отправки формы');
+                    }
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    showNotification('Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз.', true);
+                } finally {
+                    // Восстанавливаем кнопку
+                    submitButton.innerHTML = originalText;
+                    submitButton.disabled = false;
+                }
+            }
+        });
+        
+        // Ограничение выбора напитков до 14
+        const drinkCheckboxes = document.querySelectorAll('input[name="Алкоголь"]');
+        drinkCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const checkedDrinks = document.querySelectorAll('input[name="Алкоголь"]:checked');
+                if (checkedDrinks.length > 14) {
+                    this.checked = false;
+                    showNotification('Вы можете выбрать не более 14 напитков', true);
+                }
+            });
+        });
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
